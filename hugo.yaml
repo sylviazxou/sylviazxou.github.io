@@ -1,0 +1,75 @@
+baseURL: https://sylviazxou.github.io/
+locale: en-US
+defaultContentLanguage: en
+title: Sylvia Ou
+theme: PaperMod
+
+enableRobotsTXT: true
+enableGitInfo: false
+summaryLength: 32
+
+build:
+  cleanDestinationDir:
+    enable: true
+
+pagination:
+  pagerSize: 10
+
+taxonomies:
+  tag: tags
+
+outputs:
+  home:
+    - HTML
+    - RSS
+
+caches:
+  images:
+    dir: :cacheDir/images
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  highlight:
+    noClasses: false
+
+params:
+  description: Personal writing and projects on technology, culture, and everyday life.
+  author: Sylvia Ou
+  homeTitle: Sylvia Zhongxiu Ou
+  tagline: On technology, culture, and everyday life.
+  mainSections:
+    - posts
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: false
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  hideFooter: false
+  homeInfoParams:
+    enabled: true
+
+menu:
+  main:
+    - identifier: posts
+      name: Posts
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: Archive
+      url: /archives/
+      weight: 20
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 30
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 40
+

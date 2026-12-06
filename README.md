@@ -39,3 +39,4 @@ RSS 地址为 `https://sylviazxou.github.io/index.xml`。
 首次部署或 Actions 无法发布时，在仓库 **Settings → Pages** 中确认 Source 为 **GitHub Actions**。
 
 每次公开新内容前，请检查文章、Git 历史和媒体文件中是否含有不应公开的信息。
+

@@ -1,0 +1,124 @@
+:root {
+    --theme: #fff;
+    --entry: #f4f4f0;
+    --primary: #171717;
+    --secondary: #555550;
+    --tertiary: #ededeb;
+    --content: #292927;
+    --border: #d4d4cf;
+    --accent: #171717;
+    --atelier-font: "Helvetica Neue", Inter, Arial, sans-serif;
+    --editorial: var(--atelier-font);
+    --atelier-brand: 3.25rem;
+    --atelier-section: 2.75rem;
+    --atelier-exhibition: 1.875rem;
+    --atelier-work: 1.25rem;
+    --atelier-body: 1.125rem;
+    --atelier-meta: .875rem;
+    --atelier-nav: 1rem;
+    --atelier-gap: clamp(1.05rem, 2.8vw, 2.5rem);
+    --nav-width: 1230px;
+}
+
+body { font-family: var(--atelier-font); }
+body.list { background: var(--theme); }
+.atelier-header, .studio-footer {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gap);
+}
+.atelier-header { padding-top: 1.6rem; }
+.atelier-header h1, .atelier-wordmark {
+    font-size: var(--atelier-brand);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.052em;
+}
+.atelier-wordmark { display: inline-block; font-size: 1.75rem; }
+.atelier-header > p { margin-top: .45rem; font-size: var(--atelier-body); }
+.atelier-navigation, .atelier-navigation nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+}
+.atelier-navigation {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-block: 1rem .8rem;
+}
+.atelier-navigation nav { font-size: var(--atelier-nav); font-weight: 500; }
+.atelier-navigation .atelier-socials { gap: .125rem; }
+.atelier-socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.atelier-socials a:hover { background: var(--entry); }
+.atelier-socials svg { display: block; width: 1.2rem; height: 1.2rem; }
+.atelier-navigation:has(.atelier-socials) { padding-block: .6rem .4rem; }
+.atelier-navigation a:hover, .atelier-navigation [aria-current="page"],
+.atelier-section > header > a, .atelier-meta a, .archive-results a:hover {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+.main:has(.atelier-shell), .main:has(.studio-shell) { max-width: calc(var(--nav-width) + var(--gap) * 2); }
+.atelier-section, .atelier-shell { min-width: 0; }
+.atelier-section { margin-bottom: clamp(2.2rem, 5vw, 4.2rem); }
+.atelier-section + .atelier-section { padding-top: 1.35rem; border-top: 1px solid var(--border); }
+.atelier-section > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.2rem; }
+.atelier-section > header h2 {
+    font-size: var(--atelier-section);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.042em;
+}
+.atelier-section > header > a { font-size: var(--atelier-nav); }
+.atelier-exhibitions, .atelier-works, .atelier-perspectives { display: grid; gap: var(--atelier-gap); }
+.atelier-exhibitions { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.atelier-works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.atelier-perspectives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.atelier-card-art { display: block; }
+.atelier-card .work-cover { aspect-ratio: 3 / 2; }
+.atelier-card--exhibition .work-cover { height: clamp(13rem, 29vw, 28rem); aspect-ratio: auto; }
+.atelier-card--perspective { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; align-items: start; }
+.atelier-card-copy { margin-top: .7rem; }
+.atelier-card--perspective .atelier-card-copy { margin-top: 0; }
+.atelier-card h3 { font-size: var(--atelier-work); font-weight: 500; line-height: 1.22; letter-spacing: -.025em; }
+.atelier-card h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.atelier-card--exhibition h3 { font-size: var(--atelier-exhibition); font-weight: 600; }
+.atelier-card-copy > p:not(.atelier-meta) { font-size: var(--atelier-body); line-height: 1.52; }
+.atelier-meta { color: var(--secondary); font-size: var(--atelier-meta); font-weight: 400; margin-block: .3rem; }
+.view-hero h1, .post-title { font-family: var(--atelier-font); font-weight: 700; letter-spacing: -.045em; }
+.view-hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); }
+.post-title { font-size: clamp(2.1rem, 4vw, 3.4rem); }
+.post-description, .post-content, .view-intro, .exhibition-body .md-content { font-size: var(--atelier-body); line-height: 1.68; }
+.exhibition .view-hero { padding-top: 1rem; }
+.exhibition > .work-cover { aspect-ratio: 2.7 / 1; max-height: 27rem; }
+.exhibition-body { margin-inline: 0 auto; }
+.exhibition-body h2, .work-connections h2, .work-connections .related-links { font-family: var(--atelier-font); }
+.exhibition-body .studio-section { border-top-color: var(--exhibition-accent, var(--border)); }
+.studio-footer { padding-block: .95rem 1.7rem; }
+.archive-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; padding-block: .75rem 1rem; border-block: 1px solid var(--border); }
+.archive-filters[hidden] { display: none; }
+.archive-filters label { display: grid; gap: .3rem; font-size: var(--atelier-meta); }
+.archive-filters .archive-query { flex: 1 1 17rem; }
+.archive-filters :is(input, select, button) { min-height: 2.55rem; min-width: 0; padding-inline: .55rem; border: 1px solid var(--border); border-radius: 0; background: var(--theme); color: var(--primary); font: inherit; }
+.archive-filters button { cursor: pointer; }
+.archive-results article { padding: .95rem 0; border-bottom: 1px solid var(--border); }
+.archive-results h2 { font-size: var(--atelier-work); line-height: 1.25; font-weight: 600; }
+.archive-results article > p { margin-top: .25rem; }
+.archive-results article[hidden], #archive-empty[hidden] { display: none; }
+.archive-shell #archive-count { margin-block: .85rem 0; }
+
+@media (max-width: 680px) {
+    :root {
+        --atelier-brand: 2.6rem;
+        --atelier-section: 2rem;
+        --atelier-exhibition: 1.55rem;
+        --atelier-work: 1.15rem;
+        --atelier-body: 1.0625rem;
+    }
+    .atelier-header { padding-top: 1.2rem; }
+    .atelier-navigation, .atelier-navigation nav { gap: .55rem 1rem; }
+    .atelier-exhibitions, .atelier-perspectives { grid-template-columns: 1fr; }
+    .atelier-works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .atelier-card--exhibition .work-cover { height: auto; aspect-ratio: 5 / 3; }
+    .exhibition > .work-cover { aspect-ratio: 5 / 3; }
+}

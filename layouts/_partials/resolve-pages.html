@@ -1,0 +1,7 @@
+{{- $pages := slice -}}
+{{- range . -}}
+  {{- with site.GetPage . -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (uniq $pages) -}}

@@ -1,0 +1,12 @@
+<ul class="work-rows">
+{{- range .pages }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ if eq $.mode "journal" }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    {{ else }}
+      <span>{{ if eq .Section "collections" }}Collection{{ else }}{{ .Params.work_type | default "Essay" }}{{ end }}{{ with .Params.status }} · {{ . }}{{ end }}</span>
+    {{ end }}
+  </li>
+{{- end }}
+</ul>

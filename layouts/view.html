@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="studio-shell view-shell">
+  <header class="view-hero">
+    <h1>{{ .Title }}</h1>
+    <div class="view-intro">{{ .Content }}</div>
+  </header>
+  {{ $mode := .Params.view }}
+  {{ $pages := partial "view-pages.html" $mode }}
+  {{ if eq $mode "gallery" }}
+    {{ $collections := (where site.RegularPages "Section" "collections").ByWeight }}
+    {{ with $collections }}<div class="atelier-exhibitions">{{ range . }}{{ partial "atelier-card.html" (dict "page" . "kind" "exhibition") }}{{ end }}</div>
+    {{ else }}<p class="quiet">No works are on display yet.</p>{{ end }}
+  {{ else if eq $mode "journal" }}
+    <nav class="view-index" aria-label="Writing index"><a href="{{ "archives/" | relURL }}">Archive</a><a href="{{ "tags/" | relURL }}">Tags</a><a href="{{ "index.xml" | relURL }}">RSS</a></nav>
+    {{ range $pages.GroupByDate "2006" }}
+      <section class="studio-section journal-year"><h2>{{ .Key }}</h2>{{ partial "work-rows.html" (dict "pages" .Pages "mode" $mode) }}</section>
+    {{ else }}<p class="quiet">No public writing yet.</p>{{ end }}
+  {{ else }}
+    {{ with $pages }}{{ partial "work-rows.html" (dict "pages" . "mode" $mode) }}
+    {{ else }}<p class="quiet">{{ $.Params.empty_message }}</p>{{ end }}
+  {{ end }}
+</div>
+{{ end }}

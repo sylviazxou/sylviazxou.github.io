@@ -1,0 +1,3 @@
+{{- $type := .Params.work_type | default "Essay" -}}
+{{- $legacy := dict "Experiment" "Research" "Working Note" "Note" "Idea" "Note" "Personal Journal" "Journal" -}}
+{{- return (index $legacy $type | default $type) -}}

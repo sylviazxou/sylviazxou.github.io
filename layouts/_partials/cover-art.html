@@ -1,0 +1,20 @@
+{{- $page := .page -}}
+{{- $art := $page.Params.cover_art | default "default" -}}
+{{- $image := "" -}}
+{{- with $page.Params.cover.image -}}
+  {{- $image = . | relURL -}}
+  {{- if hasPrefix . "https://" -}}
+    {{- $image = . -}}
+  {{- else -}}
+    {{- with $page.Resources.GetMatch . -}}
+      {{- $image = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="work-cover art-{{ $art }}">
+  {{- with $image }}
+  <img src="{{ . }}" alt="{{ $page.Params.cover.alt | default "" }}" {{ if not $.hero }}loading="lazy"{{ end }} decoding="async">
+  {{- else }}
+    <div class="cover-composition" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  {{- end }}
+</div>

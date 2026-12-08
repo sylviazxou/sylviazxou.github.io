@@ -1,0 +1,24 @@
+<header class="atelier-header">
+  {{ if .IsHome }}
+    <h1><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+    <p>{{ site.Params.tagline }}</p>
+  {{ else }}
+    <a class="atelier-wordmark" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  {{ end }}
+  <div class="atelier-navigation">
+    <nav aria-label="Main navigation">
+      {{ range site.Menus.main }}
+        <a href="{{ .URL | relURL }}"{{ if eq (strings.TrimSuffix "/" ($.RelPermalink | relURL)) (strings.TrimSuffix "/" (.URL | relURL)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    {{ with where site.Params.socialProfiles "url" "ne" "" }}
+    <nav class="atelier-socials" aria-label="Personal links">
+      {{ range . }}
+      <a href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label }}">
+        <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+      </a>
+      {{ end }}
+    </nav>
+    {{ end }}
+  </div>
+</header>

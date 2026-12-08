@@ -1,0 +1,4 @@
+{{- range $index, $profile := where site.Params.socialProfiles "url" "ne" "" -}}
+  {{- if $index }} · {{ end -}}
+  <a href="{{ $profile.url }}">{{ $profile.label }}</a>
+{{- end -}}

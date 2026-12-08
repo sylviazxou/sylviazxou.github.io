@@ -1,0 +1,13 @@
+{{ $heading := .heading }}
+{{ with .page }}
+<article class="work-card">
+  <a class="work-card-link" href="{{ .RelPermalink }}">
+    {{ partial "cover-art.html" (dict "page" .) }}
+    <div class="work-card-caption">
+      <p class="eyebrow">{{ if eq .Section "collections" }}Collection{{ else }}{{ .Params.work_type | default "Essay" }}{{ end }}{{ with .Params.status }} <span class="meta-dot">·</span> {{ . }}{{ end }}</p>
+      {{ if eq $heading "h2" }}<h2>{{ .Title }}</h2>{{ else }}<h3>{{ .Title }}</h3>{{ end }}
+      {{ with .Description }}<p class="card-description">{{ . }}</p>{{ end }}
+    </div>
+  </a>
+</article>
+{{ end }}

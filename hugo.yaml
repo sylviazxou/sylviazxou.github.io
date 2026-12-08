@@ -1,7 +1,7 @@
 baseURL: https://sylviazxou.github.io/
 locale: en-US
 defaultContentLanguage: en
-title: Sylvia Ou
+title: &publicAuthor Sylvia Ou
 theme: PaperMod
 
 enableRobotsTXT: true
@@ -36,13 +36,31 @@ markup:
 
 params:
   description: Personal writing and projects on technology, culture, and everyday life.
-  author: Sylvia Ou
-  homeTitle: Sylvia Zhongxiu Ou
-  tagline: On technology, culture, and everyday life.
+  author: *publicAuthor
+  copyrightNotice: All rights reserved unless otherwise noted.
+  schema:
+    publisherType: Person
+  tagline: A museum for ideas across technology, business and culture.
+  socialProfiles:
+    - name: x
+      label: X
+      url: ""
+    - name: linkedin
+      label: LinkedIn
+      url: https://www.linkedin.com/in/zhongxiu-ou-291300333/
+    - name: github
+      label: GitHub
+      url: https://github.com/sylviazxou
+    - name: instagram
+      label: Instagram
+      url: https://www.instagram.com/sylvimyun/
+    - name: googlescholar
+      label: Google Scholar
+      url: ""
   mainSections:
     - posts
-  defaultTheme: auto
-  disableThemeToggle: false
+  defaultTheme: light
+  disableThemeToggle: true
   ShowReadingTime: true
   ShowWordCount: true
   ShowPostNavLinks: true
@@ -51,25 +69,21 @@ params:
   ShowRssButtonInSectionTermList: true
   ShowFullTextinRSS: true
   hideFooter: false
-  homeInfoParams:
-    enabled: true
+  footer:
+    hideCopyright: true
 
 menu:
   main:
-    - identifier: posts
-      name: Posts
-      url: /posts/
+    - identifier: gallery
+      name: Exhibitions
+      url: /gallery/
       weight: 10
-    - identifier: archives
-      name: Archive
-      url: /archives/
+    - identifier: index
+      name: Collections
+      url: /index/
       weight: 20
-    - identifier: tags
-      name: Tags
-      url: /tags/
-      weight: 30
     - identifier: about
       name: About
       url: /about/
-      weight: 40
+      weight: 50
 

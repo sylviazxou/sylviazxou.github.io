@@ -1,0 +1,20 @@
+{{- $page := .page -}}
+<article class="atelier-card atelier-card--{{ .kind }}">
+  <a class="atelier-card-art" href="{{ $page.RelPermalink }}" aria-hidden="true" tabindex="-1">
+    {{ partial "cover-art.html" (dict "page" $page) }}
+  </a>
+  <div class="atelier-card-copy">
+    <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    <p class="atelier-meta">
+    {{ if eq .kind "exhibition" }}
+      {{ if not $page.Date.IsZero }}<time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "January 2006" }}</time>{{ end }}
+    {{ else }}
+      {{ partial "work-type.html" $page }}
+      {{ if eq .kind "perspective" }} · <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod.Format "Jan 2, 2006" }}</time>{{ end }}
+    {{ end }}
+    </p>
+    {{ if ne .kind "work" }}
+      {{ with $page.Description }}<p>{{ . }}</p>{{ end }}
+    {{ end }}
+  </div>
+</article>

@@ -1,0 +1,51 @@
+{{ define "main" }}
+<div class="atelier-shell archive-shell">
+  <header class="view-hero">
+    <h1>{{ .Title }}</h1>
+    <div class="view-intro">{{ .Content }}</div>
+  </header>
+  {{ $works := (partial "archive-works.html" .).ByDate.Reverse }}
+  {{ $exhibitions := (where site.RegularPages "Section" "collections").ByTitle }}
+  <form id="archive-filters" class="archive-filters" hidden>
+    <label class="archive-query">Search works
+      <input name="q" type="search" placeholder="Search titles and full text">
+    </label>
+    <label>Type
+      <select name="type"><option value="">All types</option>{{ range slice "Project" "Research" "Essay" "Note" "Journal" }}<option>{{ . }}</option>{{ end }}</select>
+    </label>
+    <label>Status
+      <select name="status"><option value="">All statuses</option>{{ range slice "Seed" "In Progress" "Completed" }}<option>{{ . }}</option>{{ end }}</select>
+    </label>
+    <label>Topic
+      <select name="topic"><option value="">All topics</option>{{ range site.Taxonomies.tags.Alphabetical }}<option value="{{ .Page.Title }}">{{ .Page.Title }}</option>{{ end }}</select>
+    </label>
+    <label>Exhibition
+      <select name="exhibition"><option value="">All exhibitions</option>{{ range $exhibitions }}<option value="{{ .File.ContentBaseName }}">{{ .Title }}</option>{{ end }}</select>
+    </label>
+    <label>Sort by
+      <select name="sort"><option value="published">First published</option><option value="updated">Last updated</option></select>
+    </label>
+    <button type="reset">Clear filters</button>
+  </form>
+  <p id="archive-count" class="atelier-meta" role="status"></p>
+  <p id="archive-empty" hidden>No works match these filters.</p>
+  <div id="archive-results" class="archive-results">
+    {{ range $works }}
+      {{ $topics := slice }}{{ range .GetTerms "tags" }}{{ $topics = $topics | append .Title }}{{ end }}
+      <article data-archive-work data-search="{{ printf "%s %s %s" .Title .Description .Plain }}" data-type="{{ partial "work-type.html" . }}" data-status="{{ .Params.status }}" data-topics="{{ $topics | jsonify }}" data-exhibitions="{{ .Params.collections | default (slice) | jsonify }}" data-published="{{ .Date.Unix }}" data-updated="{{ .Lastmod.Unix }}">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        <p class="atelier-meta">
+          {{ partial "work-type.html" . }}{{ with .Params.status }} · {{ . }}{{ end }}
+          {{ if not .Date.IsZero }} · Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
+          {{ if .Lastmod.After .Date }} · Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time>{{ end }}
+          {{ with $topics }} · {{ delimit . ", " }}{{ end }}
+        </p>
+      </article>
+    {{ else }}
+      <p>No published works yet.</p>
+    {{ end }}
+  </div>
+</div>
+{{ with resources.Get "js/archive.js" }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

@@ -1,0 +1,14 @@
+{{- $works := where site.RegularPages "Section" "posts" -}}
+{{- $pages := $works.ByDate.Reverse -}}
+{{- if eq . "gallery" -}}
+  {{- $eligible := where site.RegularPages "Section" "in" (slice "posts" "collections") -}}
+  {{- $pages = (where $eligible "Params.featured" true).ByWeight -}}
+{{- else if eq . "studio" -}}
+  {{- $pages = where $works "Params.work_type" "in" (slice "Project" "Research" "Experiment" "Working Note") -}}
+  {{- $pages = $pages.ByLastmod.Reverse -}}
+{{- else if eq . "garden" -}}
+  {{- $ideas := where $works "Params.work_type" "in" (slice "Idea" "Note") -}}
+  {{- $seeds := where $works "Params.status" "Seed" -}}
+  {{- $pages = (union $ideas $seeds).ByLastmod.Reverse -}}
+{{- end -}}
+{{- return $pages -}}

@@ -1,0 +1,17 @@
+{{- if eq .Section "posts" }}
+  {{ if .Lastmod.After .Date }}<p class="byline">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></p>{{ end }}
+  {{- $paths := slice -}}
+  {{- range .Params.collections }}{{ $paths = $paths | append (printf "/collections/%s" .) }}{{ end -}}
+  {{- $collections := partial "resolve-pages.html" $paths -}}
+  {{- $related := partial "resolve-pages.html" .Params.related_works -}}
+  {{ with $collections }}<section class="work-connections"><h2>Collections</h2>{{ partial "related-links.html" . }}</section>{{ end }}
+  {{ with $related }}<section class="work-connections"><h2>Related Works</h2>{{ partial "related-links.html" . }}</section>{{ end }}
+  <section class="work-connections work-attribution" aria-labelledby="citation-heading">
+    <h2 id="citation-heading">Suggested citation</h2>
+    <p>{{ site.Params.author }}. “{{ .Title }}.” {{ if not .Date.IsZero }}{{ .Date.Format "January 2, 2006" }}. {{ end }}<a href="{{ .Params.canonicalURL | default .Permalink }}">Original page</a>.</p>
+    {{ with .Params.license }}<p>License: {{ . }}</p>{{ end }}
+    {{ with .Params.contributors }}<p>Contributors: {{ delimit . ", " }}</p>{{ end }}
+    {{ with .Params.attribution }}<p>Sources: {{ . | markdownify }}</p>{{ end }}
+    {{ with .Params.ai_assistance }}<p>AI assistance: {{ . | markdownify }}</p>{{ end }}
+  </section>
+{{- end }}

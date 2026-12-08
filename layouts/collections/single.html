@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $accent := .Params.accent | default "" }}
+<article class="studio-shell exhibition"{{ if findRE "^#[a-fA-F0-9]{6}$" $accent }} style="{{ printf "--exhibition-accent: %s" $accent | safeCSS }}"{{ end }}>
+  <header class="view-hero">
+    <p class="atelier-meta"><a href="{{ "gallery/" | relURL }}">Exhibitions</a>{{ with .Params.status }} · {{ . }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="view-intro">{{ . }}</p>{{ end }}
+    <p class="atelier-meta">{{ site.Params.author }}{{ if not .Date.IsZero }} · {{ .Date.Format "January 2006" }}{{ end }}</p>
+  </header>
+  {{ partial "cover-art.html" (dict "page" . "hero" true) }}
+  {{ $collection := .File.ContentBaseName }}
+  {{ $members := where (where site.RegularPages "Section" "posts") "Params.collections" "intersect" (slice $collection) }}
+  {{ $notes := where $members "Params.work_type" "in" (slice "Experiment" "Working Note" "Idea" "Research" "Note") }}
+  {{ $selected := partial "resolve-pages.html" .Params.selected_works }}
+  {{ $works := union $selected (complement $notes $members.ByWeight) }}
+  {{ $related := partial "resolve-pages.html" .Params.related_collections }}
+  {{ $relatedWorks := partial "resolve-pages.html" .Params.related_works }}
+  <div class="exhibition-body">
+    {{ with .Content }}<section class="studio-section"><h2>Curatorial Statement</h2><div class="md-content">{{ . }}</div></section>{{ end }}
+    {{ with $works }}<section class="studio-section"><h2>Selected Works</h2>{{ partial "work-rows.html" (dict "pages" . "mode" "gallery") }}</section>{{ end }}
+    {{ with complement $works $notes.ByLastmod.Reverse }}<section class="studio-section"><h2>Research &amp; Working Notes</h2>{{ partial "work-rows.html" (dict "pages" . "mode" "studio") }}</section>{{ end }}
+    {{ with .Params.open_questions }}<section class="studio-section"><h2>Open Questions</h2><ul class="open-questions">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></section>{{ end }}
+    {{ with $related }}<section class="studio-section"><h2>Related Collections</h2>{{ partial "related-links.html" . }}</section>{{ end }}
+    {{ with $relatedWorks }}<section class="studio-section"><h2>Related Works</h2>{{ partial "related-links.html" . }}</section>{{ end }}
+  </div>
+</article>
+{{ end }}

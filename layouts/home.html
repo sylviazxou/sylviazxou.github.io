@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="atelier-shell">
+  {{ $exhibitions := (where (where site.RegularPages "Section" "collections") "Params.featured" true).ByWeight }}
+  {{ $works := partial "archive-works.html" . }}
+  {{ $selected := where $works "Params.featured" true }}
+  {{ $recent := where $works "Params.featured" "ne" true }}
+  <section class="atelier-section" aria-labelledby="exhibitions">
+    <header><h2 id="exhibitions">Exhibitions</h2><a href="{{ "gallery/" | relURL }}">All exhibitions</a></header>
+    {{ with $exhibitions }}
+      <div class="atelier-exhibitions">{{ range first 2 . }}{{ partial "atelier-card.html" (dict "page" . "kind" "exhibition") }}{{ end }}</div>
+    {{ else }}
+      <p class="quiet">No featured exhibitions yet.</p>
+    {{ end }}
+  </section>
+  <section class="atelier-section" aria-labelledby="collections">
+    <header><h2 id="collections">Collections</h2><a href="{{ "index/" | relURL }}">View full archive</a></header>
+    <div class="atelier-works">
+      {{ range first 6 (union $selected.ByWeight $recent.ByDate.Reverse) }}{{ partial "atelier-card.html" (dict "page" . "kind" "work") }}{{ end }}
+    </div>
+  </section>
+  <section class="atelier-section" aria-labelledby="perspectives">
+    <header><h2 id="perspectives">New ideas and perspectives</h2></header>
+    <div class="atelier-perspectives">
+      {{ range first 4 $works.ByLastmod.Reverse }}{{ partial "atelier-card.html" (dict "page" . "kind" "perspective") }}{{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}

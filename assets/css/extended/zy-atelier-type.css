@@ -1,0 +1,44 @@
+@font-face {
+    font-family: "Atelier Inter";
+    src: url("../fonts/inter.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --atelier-font: "Helvetica Neue", "Atelier Inter", Arial, sans-serif;
+    --atelier-tracking: 0em;
+    --atelier-wordmark-size: 3.25rem;
+    --atelier-section-size: 2.75rem;
+    --atelier-exhibition-size: 1.875rem;
+    --atelier-collection-size: 1.25rem;
+    --atelier-article-size: 2.625rem;
+    --atelier-body-size: 1.125rem;
+
+    /* Font shorthand tokens: weight size / line-height family. */
+    --atelier-wordmark-type: 700 var(--atelier-wordmark-size)/1.1 var(--atelier-font);
+    --atelier-section-type: 700 var(--atelier-section-size)/1.12 var(--atelier-font);
+    --atelier-exhibition-type: 700 calc(var(--atelier-exhibition-size) + var(--atelier-exhibition-offset, 0px))/1.18 var(--atelier-font);
+    --atelier-collection-type: 500 var(--atelier-collection-size)/1.3 var(--atelier-font);
+    --atelier-article-type: 700 var(--atelier-article-size)/1.14 var(--atelier-font);
+    --atelier-nav-type: 500 1rem/1.4 var(--atelier-font);
+    --atelier-body-type: 400 var(--atelier-body-size)/1.65 var(--atelier-font);
+    --atelier-meta-type: 400 .875rem/1.45 var(--atelier-font);
+}
+
+@media (max-width: 680px) {
+    :root {
+        --atelier-wordmark-size: 2.625rem;
+        --atelier-section-size: 2rem;
+        --atelier-exhibition-size: 1.5625rem;
+        --atelier-collection-size: 1.125rem;
+        --atelier-article-size: 2rem;
+        --atelier-body-size: 1.0625rem;
+    }
+}
+
+/* This attribute is set only by the local preview. */
+:root[data-exhibition-preview="compact"] {
+    --atelier-exhibition-offset: -2px;
+}

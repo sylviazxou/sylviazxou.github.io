@@ -1,6 +1,6 @@
 <header class="atelier-header">
   {{ if .IsHome }}
-    <h1><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+    <h1><a href="{{ site.Home.RelPermalink }}">{{ site.Params.homeTitle | default site.Title }}</a></h1>
     <p>{{ site.Params.tagline }}</p>
   {{ else }}
     <a class="atelier-wordmark" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>

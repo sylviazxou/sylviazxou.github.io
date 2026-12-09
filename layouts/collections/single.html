@@ -2,10 +2,16 @@
 {{ $accent := .Params.accent | default "" }}
 <article class="studio-shell exhibition"{{ if findRE "^#[a-fA-F0-9]{6}$" $accent }} style="{{ printf "--exhibition-accent: %s" $accent | safeCSS }}"{{ end }}>
   <header class="view-hero">
-    <p class="atelier-meta"><a href="{{ "gallery/" | relURL }}">Exhibitions</a>{{ with .Params.status }} · {{ . }}{{ end }}</p>
+    <p class="atelier-meta"><a href="{{ "gallery/" | relURL }}">Exhibitions</a>{{ with .Params.category | default .Params.status }} · {{ . }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="view-intro">{{ . }}</p>{{ end }}
     <p class="atelier-meta">{{ site.Params.author }}{{ if not .Date.IsZero }} · {{ .Date.Format "January 2006" }}{{ end }}</p>
+    {{ with .Params.project_statuses }}
+    <dl class="exhibition-statuses atelier-meta">
+      {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+    </dl>
+    {{ end }}
+    {{ with .Params.repository }}<p class="atelier-meta"><a href="{{ . }}">GitHub Repository</a></p>{{ end }}
   </header>
   {{ partial "cover-art.html" (dict "page" . "hero" true) }}
   {{ $collection := .File.ContentBaseName }}
@@ -16,7 +22,12 @@
   {{ $related := partial "resolve-pages.html" .Params.related_collections }}
   {{ $relatedWorks := partial "resolve-pages.html" .Params.related_works }}
   <div class="exhibition-body">
-    {{ with .Content }}<section class="studio-section"><h2>Curatorial Statement</h2><div class="md-content">{{ . }}</div></section>{{ end }}
+    {{ if .Params.structured_exhibition }}
+      {{ with .TableOfContents }}<div class="exhibition-contents"><h2>On this page</h2>{{ . }}</div>{{ end }}
+      <div class="md-content exhibition-narrative">{{ .Content }}</div>
+    {{ else }}
+      {{ with .Content }}<section class="studio-section"><h2>Curatorial Statement</h2><div class="md-content">{{ . }}</div></section>{{ end }}
+    {{ end }}
     {{ with $works }}<section class="studio-section"><h2>Selected Works</h2>{{ partial "work-rows.html" (dict "pages" . "mode" "gallery") }}</section>{{ end }}
     {{ with complement $works $notes.ByLastmod.Reverse }}<section class="studio-section"><h2>Research &amp; Working Notes</h2>{{ partial "work-rows.html" (dict "pages" . "mode" "studio") }}</section>{{ end }}
     {{ with .Params.open_questions }}<section class="studio-section"><h2>Open Questions</h2><ul class="open-questions">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></section>{{ end }}

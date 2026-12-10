@@ -1,0 +1,7 @@
+{{- if .image -}}
+  <div class="room-media" data-ratio="{{ .media }}">
+    <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+  </div>
+{{- else if and .media (not .url) -}}
+  <div class="room-media" data-ratio="{{ .media }}" aria-hidden="true"></div>
+{{- end -}}

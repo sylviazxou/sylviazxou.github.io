@@ -1,0 +1,25 @@
+<section class="entrance-poster entrance-index" aria-label="Museum entrance">
+  <div class="index-composition">
+    {{ partial "museum-entrances/title.html" . }}
+    <nav class="entrance-directory" aria-label="Museum directory">
+      {{ range .rooms }}
+        <details>
+          <summary>{{ .title }} <span aria-hidden="true"></span></summary>
+          <ul class="directory-links">
+            {{ $entries := .items }}
+            {{ if ne .id "collections" }}{{ $entries = first 4 $entries }}{{ end }}
+            {{ range $entries }}<li><a href="#{{ .id }}">{{ .title }} <span aria-hidden="true">↘</span></a></li>{{ end }}
+            {{ if .items }}
+              <li><a class="directory-room" href="#{{ .id }}">Browse gallery <span aria-hidden="true">↓</span></a></li>
+            {{ end }}
+            {{ $archiveLabel := .archiveLabel }}
+            {{ with .archive }}
+              <li><a class="directory-room" href="{{ . }}">{{ $archiveLabel }} <span aria-hidden="true">↗</span></a></li>
+            {{ end }}
+          </ul>
+        </details>
+      {{ end }}
+    </nav>
+  </div>
+  <div class="entrance-route"><a href="#exhibitions">Explore the galleries <span aria-hidden="true">↓</span></a></div>
+</section>

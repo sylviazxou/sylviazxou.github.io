@@ -1,28 +1,63 @@
-{{ define "main" }}
-<div class="atelier-shell">
-  {{ $exhibitions := (where (where site.RegularPages "Section" "collections") "Params.featured" true).ByWeight }}
-  {{ $works := partial "archive-works.html" . }}
-  {{ $selected := where $works "Params.featured" true }}
-  {{ $recent := where $works "Params.featured" "ne" true }}
-  <section class="atelier-section" aria-labelledby="exhibitions">
-    <header><h2 id="exhibitions">Exhibitions</h2><a href="{{ "gallery/" | relURL }}">All exhibitions</a></header>
-    {{ with $exhibitions }}
-      <div class="atelier-exhibitions">{{ range first 2 . }}{{ partial "atelier-card.html" (dict "page" . "kind" "exhibition") }}{{ end }}</div>
+{{- $home := partial "museum-entrances/home-content.html" . -}}
+{{- $title := site.Params.homeTitle | default site.Title -}}
+{{- $tagline := site.Params.tagline | default site.Params.description -}}
+{{- $entrance := dict "title" $title "name" (strings.TrimSuffix " Museum" $title) "tagline" $tagline "rooms" $home.rooms -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ if not hugo.IsProduction }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $tagline }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $tagline }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $title }}">
+  {{ end }}
+  {{ $type := resources.Get "css/extended/zy-atelier-type.css" | resources.Copy "assets/css/museum-fonts.css" }}
+  {{ $layout := resources.Get "css/museum-entrances.css" }}
+  {{ $roles := resources.Get "css/museum-type.css" }}
+  {{ $css := slice $type $layout $roles | resources.Concat "assets/css/museum-home.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ with resources.Get "js/museum-entrances.js" | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+</head>
+<body class="museum-study" id="entrance" data-typography="museum">
+  <header class="study-shell study-masthead">
+    <a href="{{ site.Home.RelPermalink }}" class="study-signature" aria-label="{{ $title }} home">{{ site.Title }}</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ "index/" | relURL }}">Index</a>
+      <a href="{{ "about/" | relURL }}">About</a>
+    </nav>
+  </header>
+  <main class="study-shell">
+    {{ if eq site.Params.museumEntrance "orbital" }}
+      {{ partial "museum-entrances/orbital.html" $entrance }}
     {{ else }}
-      <p class="quiet">No featured exhibitions yet.</p>
+      {{ partial "museum-entrances/living-index.html" $entrance }}
     {{ end }}
-  </section>
-  <section class="atelier-section" aria-labelledby="collections">
-    <header><h2 id="collections">Collections</h2><a href="{{ "index/" | relURL }}">View full archive</a></header>
-    <div class="atelier-works">
-      {{ range first 6 (union $selected.ByWeight $recent.ByDate.Reverse) }}{{ partial "atelier-card.html" (dict "page" . "kind" "work") }}{{ end }}
-    </div>
-  </section>
-  <section class="atelier-section" aria-labelledby="perspectives">
-    <header><h2 id="perspectives">New ideas and perspectives</h2></header>
-    <div class="atelier-perspectives">
-      {{ range first 4 $works.ByLastmod.Reverse }}{{ partial "atelier-card.html" (dict "page" . "kind" "perspective") }}{{ end }}
-    </div>
-  </section>
-</div>
-{{ end }}
+    {{ partial "museum-entrances/galleries.html" $home }}
+  </main>
+  <footer class="study-shell study-foot">
+    <small>{{ partial "copyright.html" . }}</small>
+    <nav class="museum-footer-links" aria-label="Site links">
+      <a href="{{ "copyright/" | relURL }}">Attribution</a>
+      <a href="{{ "tags/" | relURL }}">Tags</a>
+      {{ with .OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+      {{ range where site.Params.socialProfiles "url" "ne" "" }}
+        <a class="museum-social" href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label }}">
+          <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+        </a>
+      {{ end }}
+      <a href="#entrance">Back to entrance <span aria-hidden="true">↑</span></a>
+    </nav>
+  </footer>
+</body>
+</html>

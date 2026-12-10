@@ -2,6 +2,7 @@
 title: "A place for long-form notes"
 date: 2026-12-06T09:00:00-05:00
 draft: false
+museum_home: false
 description: "A sample post for previewing the site’s writing, taxonomy, archive, and RSS experience."
 tags:
   - Technology

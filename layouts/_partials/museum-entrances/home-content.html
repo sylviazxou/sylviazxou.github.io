@@ -1,0 +1,27 @@
+{{- $works := where (partial "archive-works.html" .) "Params.museum_home" "ne" false -}}
+{{- $exhibitions := slice -}}
+{{- range where (partial "view-pages.html" "gallery") "Params.museum_home" "ne" false -}}
+  {{- $exhibitions = $exhibitions | append (partial "museum-entrances/home-entry.html" (dict "page" . "kind" "exhibition")) -}}
+{{- end -}}
+{{- $perspectives := slice -}}
+{{- range first 4 $works.ByDate.Reverse -}}
+  {{- $perspectives = $perspectives | append (partial "museum-entrances/home-entry.html" (dict "page" . "kind" "perspective")) -}}
+{{- end -}}
+{{- $domains := slice -}}
+{{- $objects := slice -}}
+{{- range $domainGroup := $works.GroupByParam "museum_domain" -}}
+  {{- with .Key -}}
+    {{- $id := printf "domain-%s-%s" (anchorize .) (substr (sha1 .) 0 8) -}}
+    {{- $domains = $domains | append (dict "id" $id "title" .) -}}
+    {{- range $domainGroup.Pages.ByDate.Reverse -}}
+      {{- $object := partial "museum-entrances/home-entry.html" (dict "page" . "kind" "object") -}}
+      {{- $objects = $objects | append (merge $object (dict "domain" $id)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $rooms := slice
+  (dict "id" "exhibitions" "number" "01" "title" "Exhibitions" "items" $exhibitions "archive" ("gallery/" | relURL) "archiveLabel" "All exhibitions")
+  (dict "id" "collections" "number" "02" "title" "Collections" "items" $domains "archive" ("index/" | relURL) "archiveLabel" "Full archive")
+  (dict "id" "perspectives" "number" "03" "title" "New Ideas & Perspectives" "items" $perspectives "archive" ("journal/" | relURL) "archiveLabel" "Writing archive")
+-}}
+{{- return (dict "rooms" $rooms "objects" $objects) -}}

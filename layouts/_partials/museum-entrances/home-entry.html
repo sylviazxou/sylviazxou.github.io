@@ -1,0 +1,18 @@
+{{- $page := .page -}}
+{{- $id := printf "%s-%s" .kind (substr (sha1 $page.RelPermalink) 0 10) -}}
+{{- $image := "" -}}
+{{- with $page.Params.cover.image -}}
+  {{- $image = . | relURL -}}
+  {{- if hasPrefix . "https://" -}}
+    {{- $image = . -}}
+  {{- else -}}
+    {{- with $page.Resources.GetMatch . -}}{{- $image = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict
+  "id" $id "title" $page.Title "url" $page.RelPermalink
+  "description" $page.Description "date" $page.Date
+  "format" (partial "work-type.html" $page)
+  "image" $image "alt" ($page.Params.cover.alt | default "")
+  "media" ($page.Params.cover.ratio | default "wide")
+) -}}

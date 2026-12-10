@@ -1,0 +1,66 @@
+{{- $objects := .objects -}}
+{{ range .rooms }}
+  <section class="museum-room museum-room--{{ .id }}" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+    <header class="room-heading">
+      <span class="study-caption room-number" aria-hidden="true">{{ .number }}</span>
+      <h2 id="{{ .id }}-title">{{ .title }}</h2>
+      <div class="room-actions">
+        {{ if and (eq .id "collections") .items }}<button class="rotation-toggle" type="button" hidden>Pause rotation</button>{{ end }}
+        {{ if .items }}
+        <div class="room-steps" hidden>
+          <button type="button" class="step" data-rail-step="-1" aria-label="Previous in {{ .title }}" aria-controls="{{ .id }}-rail">←</button>
+          <button type="button" class="step" data-rail-step="1" aria-label="Next in {{ .title }}" aria-controls="{{ .id }}-rail">→</button>
+        </div>
+        {{ else if .archive }}
+          <a class="room-archive" href="{{ .archive }}">{{ .archiveLabel }} <span aria-hidden="true">↗</span></a>
+        {{ end }}
+      </div>
+    </header>
+    {{ if .items }}
+    <ul class="museum-rail" id="{{ .id }}-rail" tabindex="0" aria-labelledby="{{ .id }}-title">
+      {{ $room := .id }}
+      {{ range .items }}
+        <li class="room-entry" id="{{ .id }}" tabindex="-1">
+          {{ if eq $room "collections" }}
+            <h3>{{ .title }}</h3>
+            {{ $items := where $objects "domain" .id }}
+            <ol class="domain-objects" id="{{ .id }}-objects">
+              {{ range $items }}
+                <li>
+                  {{ partial "museum-entrances/media.html" . }}
+                  <div class="entry-copy">
+                    <p class="study-caption">{{ .format }}</p>
+                    <h4>{{ partial "museum-entrances/entry-title.html" . }}</h4>
+                    {{ with .description }}<p>{{ . }}</p>{{ end }}
+                  </div>
+                </li>
+              {{ end }}
+            </ol>
+            {{ if gt (len $items) 1 }}
+              <div class="domain-controls" hidden>
+                <span class="study-caption domain-count" aria-hidden="true"></span>
+                <div>
+                  <button type="button" class="step" data-object-step="-1" aria-controls="{{ .id }}-objects" aria-label="Previous object in {{ .title }}">←</button>
+                  <button type="button" class="step" data-object-step="1" aria-controls="{{ .id }}-objects" aria-label="Next object in {{ .title }}">→</button>
+                </div>
+                <span class="visually-hidden domain-announcement" role="status"></span>
+              </div>
+            {{ end }}
+          {{ else }}
+            {{ partial "museum-entrances/media.html" . }}
+            <div class="entry-copy">
+              <p class="study-caption">
+                {{ if eq $room "exhibitions" }}Exhibition{{ else }}
+                  {{ .format }} · <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+                {{ end }}
+              </p>
+              <h3>{{ partial "museum-entrances/entry-title.html" . }}</h3>
+              {{ with .description }}<p>{{ . }}</p>{{ end }}
+            </div>
+          {{ end }}
+        </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </section>
+{{ end }}

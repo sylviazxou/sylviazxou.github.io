@@ -1,0 +1,30 @@
+{{- $slots := newScratch -}}
+{{- range $group := (slice
+  (dict "room" (index .rooms 0) "positions" (slice 5 3) "label" "Exhibition")
+  (dict "room" (index .rooms 1) "positions" (slice 4 0 2) "label" "Collection")
+  (dict "room" (index .rooms 2) "positions" (slice 1) "label" "Perspective")
+) -}}
+  {{- range $i, $item := first (len $group.positions) $group.room.items -}}
+    {{- $slots.Set (string (index $group.positions $i)) (dict "item" $item "label" $group.label) -}}
+  {{- else -}}
+    {{- $slots.Set (string (index $group.positions 0)) (dict "item" $group.room "label" "Gallery") -}}
+  {{- end -}}
+{{- end -}}
+<section class="entrance-poster entrance-orbit" aria-label="Museum entrance">
+  <div class="orbit-field" data-orbit-field>
+    {{ partial "museum-entrances/title.html" . }}
+    <nav class="orbit-links" aria-label="Selected destinations">
+      {{ range $slot := seq 0 5 }}{{ with $slots.Get (string $slot) }}
+        <a class="orbit-node" data-slot="{{ $slot }}" href="#{{ .item.id }}">
+          <span class="study-caption">{{ .label }}</span>
+          <span>{{ .item.title }}</span>
+        </a>
+      {{ end }}{{ end }}
+    </nav>
+  </div>
+  <div class="entrance-route orbit-route">
+    <button type="button" class="step" data-orbit-step="-1" aria-label="Rotate orbit counterclockwise" hidden>←</button>
+    <a href="#exhibitions">Explore the galleries <span aria-hidden="true">↓</span></a>
+    <button type="button" class="step" data-orbit-step="1" aria-label="Rotate orbit clockwise" hidden>→</button>
+  </div>
+</section>

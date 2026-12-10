@@ -61,3 +61,41 @@ This log records decisions and evidence in chronological order. For current guid
 **Sylvia's instruction.** The museum's identity takes precedence over aesthetic references and implementation preferences. Keep this acceptance test central: **If the word “Museum” were removed, would the experience still feel curatorial?** Core philosophy changes require her explicit approval.
 
 **Status.** Documentation and collaboration infrastructure only.
+
+## 2026-12-09 · Two-dimensional museum and horizontal gallery studies
+
+**Sylvia's direction.** Use a white architectural canvas with expressive two-dimensional graphics. The vertical sequence is Entrance, Exhibitions, Collections, and New Ideas & Perspectives. Each content section is an independently browsable horizontal gallery. Give the three content sections comparable prominence and preserve a separate reading experience for long work.
+
+**Collaborator interpretation and iteration.** Tested three compositions using the same published work, existing exhibition covers, Hinge benchmark, research studies, and writing excerpts. Cut & Fold picks up the oversized type and cropped planes in the Oppenheimer and Big Bang posters. Open Cabinet uses the broken grid in Works of Chance and the uneven compartments in the cabinet and open-storage images. Idea Atlas uses the white field and orbit of the Rabo reference and the distributed panels of the graphic installation. The horizontal galleries use clipped adjacent items, native scrolling, and arrow controls. The reading links use the existing article and exhibition layouts.
+
+**Status.** Local art direction previews. No composition approved or deployed.
+
+## 2026-12-09 · Orbital Museum and Living Index
+
+**Sylvia's direction.** Develop both entrances as interchangeable templates. Use pure white, black typography, generous negative space, and generic content. Preserve the three balanced galleries. Organize Collections with one domain level and give each domain an independently rotating set of objects with manual controls.
+
+**Collaborator interpretation.** The Orbital Museum uses a stationary serif wordmark surrounded by text links that move only on request. The Living Index pairs a large sans-serif wordmark with three native disclosures. Both link to the same gallery entries. The shared layout uses small gray media placeholders and gives each domain its own timer. A shared pause control and reduced-motion support give visitors a stable alternative. The fixture tests multiple proportions and text-only entries while keeping content editing independent of the entrance.
+
+**Status.** Two local homepage prototypes for comparison. No final entrance selected.
+
+## 2026-12-09 · Living Index typography study
+
+**Sylvia's direction.** Keep the approved Living Index composition and interactions. Measure Apple's rendered typography alongside the Living Index and isolate typography in three desktop and mobile comparisons.
+
+**Collaborator interpretation.** B follows Apple's responsive scales and tracking changes using system fonts. C keeps a stronger museum entrance while opening display tracking and defining more comfortable long-form roles. The [measurement and token reference](design/TYPOGRAPHY.md) records the source selectors, values, interpretation, and preview routes.
+
+**Status.** Living Index architecture approved for continued refinement. Typography variants remain local studies.
+
+## 2026-12-09 · Museum typography selected
+
+**Sylvia's feedback.** Following the side-by-side review, Sylvia selected **C · Museum** for the Living Index.
+
+**Status.** C is the typography direction for future Living Index work. The [design specification](design/TYPOGRAPHY.md) records its tokens and the comparison evidence.
+
+## 2026-12-09 · Living Index production integration
+
+**Sylvia's decision.** The approved Living Index and C · Museum typography are the production homepage direction.
+
+**Implementation.** The Living Index directory and its three galleries share an adapter over the existing Markdown. Featured work drives Exhibitions, single-domain metadata drives Collections, and recent publication drives Perspectives. The two actual exhibitions are available at launch. The legacy sample stays available via its existing URL, archive, and feed. Rooms without eligible work provide their archive links. The Orbital Museum remains an alternate entrance through the site configuration.
+
+**Recovery.** Production immediately before this release was built from `3ed1cc3b1f0b37f55faf16b9941fc4914d2fe439`.

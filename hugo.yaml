@@ -40,6 +40,7 @@ params:
   copyrightNotice: All rights reserved unless otherwise noted.
   schema:
     publisherType: Person
+  museumEntrance: living-index
   homeTitle: "Sylvia Ou's Museum"
   tagline: Ideas across technology, business, and culture.
   socialProfiles:

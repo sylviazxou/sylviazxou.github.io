@@ -1,0 +1,86 @@
+/* Living Index typography approved in the Museum study. */
+.museum-study[data-typography] {
+    --museum-font-code: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+    --museum-type-code: 400 .875rem/1.55 var(--museum-font-code);
+    --museum-type-nav: 400 .875rem/1.333375 var(--museum-font-text);
+    --museum-track-nav: -.01em;
+    --museum-type-meta: 400 .8125rem/1.4 var(--museum-font-text);
+    font: var(--museum-type-body);
+}
+
+.museum-study[data-typography="museum"] {
+    --museum-font-display: "Atelier Inter", "Helvetica Neue", system-ui, Arial, sans-serif;
+    --museum-font-text: var(--museum-font-display);
+    --museum-type-display: 500 var(--museum-display-size)/.99 var(--museum-font-display);
+    --museum-display-size: clamp(4rem, 9.4vw, 8.5rem);
+    --museum-display-accent-scale: .94em;
+    --museum-display-accent-weight: 600;
+    --museum-track-display: -.04em;
+    --museum-type-section: 550 clamp(2.125rem, 3.9vw, 3.625rem)/1.12 var(--museum-font-display);
+    --museum-track-section: -.026em;
+    --museum-type-exhibition: 550 clamp(1.5rem, 2.15vw, 2rem)/1.19 var(--museum-font-display);
+    --museum-type-domain: 550 clamp(1.375rem, 1.95vw, 1.8125rem)/1.23 var(--museum-font-display);
+    --museum-type-article: 550 clamp(1.5rem, 2.15vw, 2rem)/1.2 var(--museum-font-display);
+    --museum-track-item: -.018em;
+    --museum-type-object: 500 1.1875rem/1.3 var(--museum-font-text);
+    --museum-type-reading-title: 550 clamp(2.375rem, 4.2vw, 3.25rem)/1.12 var(--museum-font-display);
+    --museum-track-reading-title: -.03em;
+    --museum-type-intro: 400 var(--museum-intro-size)/1.5 var(--museum-font-text);
+    --museum-intro-size: 1.25rem;
+    --museum-track-intro: -.005em;
+    --museum-type-body: 400 var(--museum-body-size)/1.6 var(--museum-font-text);
+    --museum-body-size: 1.125rem;
+    --museum-track-body: 0em;
+    --museum-type-directory: 500 clamp(1.0625rem, 1.38vw, 1.3125rem)/1.35 var(--museum-font-text);
+    --museum-type-index-entry: 400 1rem/1.5 var(--museum-font-text);
+    --museum-type-nav: 400 .875rem/1.4 var(--museum-font-text);
+    --museum-track-nav: 0em;
+    --museum-track-meta: .005em;
+    --museum-reading-measure: 65ch;
+    --museum-paragraph-gap: .9em;
+}
+
+[data-typography] .index-composition h1 {
+    font: var(--museum-type-display);
+    letter-spacing: var(--museum-track-display);
+}
+[data-typography] .index-composition h1 strong {
+    font-size: var(--museum-display-accent-scale);
+    font-weight: var(--museum-display-accent-weight);
+}
+[data-typography] .entrance-wordmark p {
+    font: var(--museum-type-intro);
+    letter-spacing: var(--museum-track-intro);
+}
+[data-typography] .room-heading h2 {
+    font: var(--museum-type-section);
+    letter-spacing: var(--museum-track-section);
+}
+[data-typography] .museum-room--exhibitions h3 { font: var(--museum-type-exhibition); }
+[data-typography] .museum-room--collections h3 { font: var(--museum-type-domain); }
+[data-typography] .museum-room--perspectives h3 { font: var(--museum-type-article); }
+[data-typography] .museum-room h3 { letter-spacing: var(--museum-track-item); }
+[data-typography] .domain-objects h4 { font: var(--museum-type-object); }
+[data-typography] .entry-copy > p:not(.study-caption) {
+    font: var(--museum-type-body);
+    letter-spacing: var(--museum-track-body);
+}
+[data-typography] .entrance-directory summary { font: var(--museum-type-directory); }
+[data-typography] .directory-links a { font: var(--museum-type-index-entry); }
+[data-typography] :is(.study-masthead, .entrance-route, .study-foot) {
+    font: var(--museum-type-nav);
+    letter-spacing: var(--museum-track-nav);
+}
+[data-typography] :is(.study-caption, .rotation-toggle) {
+    font: var(--museum-type-meta);
+    letter-spacing: var(--museum-track-meta);
+}
+
+@media (max-width: 760px) {
+    .museum-study[data-typography="museum"] {
+        --museum-display-size: clamp(3.25rem, 15.2vw, 5.9375rem);
+        --museum-track-display: -.034em;
+        --museum-intro-size: 1.0625rem;
+        --museum-body-size: 1.0625rem;
+    }
+}

@@ -10,7 +10,7 @@ The homepage uses the **Living Index** entrance and **C · Museum** typography. 
 
 - [Homepage typography](assets/css/museum-type.css) uses bundled Inter first, with Helvetica Neue and system sans fallbacks. The name is 500 and “Museum” is 600 at 0.94 times that size. Heading and item tokens use 550. Body uses regular weight and 1.6 leading. [The typography specification](design/TYPOGRAPHY.md) contains the complete role table and measurements.
 - [Homepage layout](assets/css/museum-entrances.css) uses a pure white canvas, black type, secondary gray `#595959`, and fine `#C6C6C6` directory rules. It caps content at 1344 px, uses 16–80 px responsive gutters, and separates rooms with 96–160 px of whitespace.
-- The Living Index pairs a left-aligned display title with three native disclosures. At 760 px and below, the title and directory stack, gallery controls sit under the heading, and horizontal rails reveal the next entry at the edge.
+- The Living Index pairs a left-aligned display title with three native disclosures. The three gallery headings share the display title's left edge and omit numbering. At 760 px and below, the title and directory stack, gallery controls sit under the heading, and horizontal rails reveal the next entry at the edge.
 - Exhibitions have optional proportioned media and bottom-aligned captions. Collections use equal-width domain columns on wide screens. Perspectives start with editorial text. Rooms with no eligible work show their archive link. Existing interior pages use the established [Atelier typography](assets/css/extended/zy-atelier-type.css) and [Atelier styles](assets/css/extended/zz-atelier.css).
 
 ### Components and navigation

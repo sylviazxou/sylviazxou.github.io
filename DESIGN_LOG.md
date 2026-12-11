@@ -99,3 +99,9 @@ This log records decisions and evidence in chronological order. For current guid
 **Implementation.** The Living Index directory and its three galleries share an adapter over the existing Markdown. Featured work drives Exhibitions, single-domain metadata drives Collections, and recent publication drives Perspectives. The two actual exhibitions are available at launch. The legacy sample stays available via its existing URL, archive, and feed. Rooms without eligible work provide their archive links. The Orbital Museum remains an alternate entrance through the site configuration.
 
 **Recovery.** Production immediately before this release was built from `3ed1cc3b1f0b37f55faf16b9941fc4914d2fe439`.
+
+## 2026-12-10 · Gallery heading alignment
+
+**Sylvia's request.** Preview the three homepage gallery headings without numbers, aligned with the left edge of the display title.
+
+**Status.** Sylvia approved the preview for publication.

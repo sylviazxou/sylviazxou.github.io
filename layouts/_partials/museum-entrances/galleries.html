@@ -2,7 +2,6 @@
 {{ range .rooms }}
   <section class="museum-room museum-room--{{ .id }}" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
     <header class="room-heading">
-      <span class="study-caption room-number" aria-hidden="true">{{ .number }}</span>
       <h2 id="{{ .id }}-title">{{ .title }}</h2>
       <div class="room-actions">
         {{ if and (eq .id "collections") .items }}<button class="rotation-toggle" type="button" hidden>Pause rotation</button>{{ end }}

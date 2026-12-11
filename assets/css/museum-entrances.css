@@ -186,7 +186,7 @@
 .museum-room { margin-block-start: var(--room-space); scroll-margin-block-start: 1.5rem; }
 .room-heading {
     display: grid;
-    grid-template-columns: 2.15rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
     column-gap: 1rem;
     row-gap: .25rem;
@@ -278,8 +278,8 @@
     .index-composition h1 span { max-width: none; }
     .index-composition .entrance-wordmark p { margin-block-start: 1rem; }
     .entrance-directory summary { min-height: 3.125rem; }
-    .room-heading { grid-template-columns: 1.35rem minmax(0, 1fr); column-gap: .75rem; }
-    .room-actions { grid-column: 2; justify-content: start; }
+    .room-heading { grid-template-columns: minmax(0, 1fr); }
+    .room-actions { justify-content: start; padding-inline-start: 2.1rem; }
     .room-entry, .museum-room--collections .room-entry { flex-basis: min(79%, 23rem); }
     .museum-room--exhibitions .room-entry { justify-content: start; min-height: auto; }
 }

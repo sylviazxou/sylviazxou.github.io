@@ -20,8 +20,8 @@
   {{- end -}}
 {{- end -}}
 {{- $rooms := slice
-  (dict "id" "exhibitions" "number" "01" "title" "Exhibitions" "items" $exhibitions "archive" ("gallery/" | relURL) "archiveLabel" "All exhibitions")
-  (dict "id" "collections" "number" "02" "title" "Collections" "items" $domains "archive" ("index/" | relURL) "archiveLabel" "Full archive")
-  (dict "id" "perspectives" "number" "03" "title" "New Ideas & Perspectives" "items" $perspectives "archive" ("journal/" | relURL) "archiveLabel" "Writing archive")
+  (dict "id" "exhibitions" "title" "Exhibitions" "items" $exhibitions "archive" ("gallery/" | relURL) "archiveLabel" "All exhibitions")
+  (dict "id" "collections" "title" "Collections" "items" $domains "archive" ("index/" | relURL) "archiveLabel" "Full archive")
+  (dict "id" "perspectives" "title" "New Ideas & Perspectives" "items" $perspectives "archive" ("journal/" | relURL) "archiveLabel" "Writing archive")
 -}}
 {{- return (dict "rooms" $rooms "objects" $objects) -}}
